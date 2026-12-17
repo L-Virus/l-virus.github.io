@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>JS capability test</title></head>
+<body>
+<pre id="out">STATIC-FALLBACK</pre>
+<pre id="params">PARAMS-LOADING</pre>
+<script>
+  document.getElementById('out').textContent = 'JS-NONCE=' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+  const p = new URLSearchParams(location.search);
+  const h = (location.hash.match(/h=([^&]+)/) || [])[1] || 'NONE';
+  document.getElementById('params').textContent = 'QUERY-q=' + (p.get('q') || 'NONE') + ' HASH-h=' + h;
+</script>
+</body></html>
